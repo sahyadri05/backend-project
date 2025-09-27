@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fashionista Shop | One-Page</title>
+    <style>
+        /* Global Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            background-image: url();
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 0.5em;
+            color: #2c3e50;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2980b9;
+        }
+
+        /* Header Styling */
+        .main-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .shop{
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 1.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .cart-icon-link {
+            font-weight: bold;
+        }
+
+        /* Page Content Containers */
+        .page-content {
+            display: none; /* Hide all pages by default */
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-content.active {
+            display: block; /* Show the active page */
+        }
+
+        /* Button Styling */
+        .button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .primary-button {
+            background-color: #e74c3c;
+        }
+
+        .primary-button:hover {
+            background-color: #c0392b;
+        }
+
+        .remove-button {
+            background-color: #e74c3c;
+            padding: 0.5rem 1rem;
+        }
+
+        .remove-button:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Modal and Overlay Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .modal-product-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-product-details h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .modal-product-details .price {
+            font-size: 1.4rem;
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-product-details .rating {
+            color: #f39c12;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .view-more{
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+
+
+        .quantity-selector input {
+            width: 60px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Hero Banner and Side Image Styling */
+        .hero-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+        }
+
+        .side-image {
+            width: 25%;
+            min-width: 150px;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-image h3 {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .side-image-left {
+            background-image: url('https://ecommercegermany.com/wp-content/uploads/2023/11/pexels-rdne-stock-project-5698851-1170x780.jpg');
+        }
+
+        .side-image-right {
+            background-image: url('https://images.meesho.com/images/products/304042539/ar78t_512.webp?width=512');
+        }
+
+        .hero-banner {
+            width: 50%;
+            background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlsWabSZBsCCDzB0bcgwAVRM0JEQJKhdZn9VktphXjQjxkkWTWMQrmbmOmJxPrEwCaI5g&usqp=CAU') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-top: 0;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Product Grid Styling (Featured & Shop) */
+        .featured-products, .shop-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.25rem;
+            margin: 0.5rem 0;
+        }
+
+        .product-card .price {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card .rating {
+            color: #f39c12;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cart Page Styling */
+        .cart-page {
+            max-width: 900px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            border: 1px solid #eee;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-details img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 1rem;
+            border-radius: 4px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-actions span {
+            font-weight: bold;
+            margin-right: 1.5rem;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: right;
+        }
+
+        .cart-summary h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 1rem;
+            }
+
+            nav a {
+                margin: 0 0.5rem;
+                display: inline-block;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .hero-banner {
+                width: 100%;
+            }
+
+            .side-image {
+                display: none; /* Hide side images on small screens */
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cart-item-details {
+                margin-bottom: 1rem;
+            }
+
+            .cart-item-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .cart-item-actions span {
+                margin-right: 0;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo">fashioninsta</div>
+        <nav>
+            <a href="#home" class="nav-link active" data-page="home">Home</a>
+            <a href="/project" >All Products</a>
+            <a href="#shop" class="nav-link" data-page="shop">Shop</a>
+            <a href="#cart" class="nav-link" data-page="cart">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Homepage Section -->
+        <section id="home-page" class="page-content active">
+            <!-- Hero Banner Container with Side Images -->
+            <div class="hero-container">
+                <div class="side-image side-image-left">
+                    <h3>New Arrivals</h3>
+                </div>
+                <section class="hero-banner">
+                    <div class="hero-content">
+                        <h1>Exclusive Fall Collection!</h1>
+                        <p>Style up your season with 25% off all new arrivals.</p>
+
+                        <button class="view-more" onclick="shop1()">view-more</button>
+
+                    </div>
+                </section>
+                <div class="side-image side-image-right">
+                    <h3>Top Sellers</h3>
+                </div>
+            </div>
+
+            <!-- Featured Products Section -->
+            <section class="featured-products">
+                <h2>Featured Products</h2>
+                <div class="product-grid">
+                    <div class="product-card" onclick="openModal({id: 101, name: 'Classic Cotton Tee', price: 29.99, image: 'https://via.placeholder.com/300x200?text=Featured+Tee', rating: 4.5, description: 'A timeless, comfortable t-shirt made from 100% organic cotton.'})">
+                        <img src="data:image/jpeg;base64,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" alt="Product 1">
+                        <h3>Classic Cotton Tee</h3>
+                        <p class="rating">★★★★☆</p>
+                        <p class="price">$29.99</p>
+                    </div>
+                    <div class="product-card" onclick="openModal({id: 102, name: 'Slim Fit Denim', price: 59.99, image: 'https://via.placeholder.com/300x200?text=Featured+Denim', rating: 4.8, description: 'Durable and stylish slim-fit jeans that go with everything.'})">
+                        <img src="https://img01.ztat.net/article/spp-media-p1/449887115d2a4d39b9fa4e9f8d49b694/1b8e2bc9672a464895bb05f07b28c0dc.jpg?imwidth=762&filter=packshotm" alt="Product 2">
+                        <h3>Slim Fit Denim</h3>
+                        <p class="rating">★★★★★</p>
+                        <p class="price">$59.99</p>
+                    </div>
+                    <div class="product-card" onclick="openModal({id: 103, name: 'Canvas Field Jacket', price: 89.99, image: 'https://via.placeholder.com/300x200?text=Featured+Jacket', rating: 4.2, description: 'A rugged and versatile jacket for all your outdoor adventures.'})">
+                        <img src="https://www.krsaddleshop.com/cdn/shop/files/Womans_Waxed_Canvas_Field_Jacket.jpg?v=1726093709" alt="Product 3">
+                        <h3>Canvas Field Jacket</h3>
+                        <p class="rating">★★★★☆</p>
+                        <p class="price">$89.99</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Shop Page Section -->
+        <section id="shop-page" class="page-content">
+            <main class="shop-page">
+                <h2>Our Latest Collection</h2>
+                <div class="product-grid" id="shop-products-container">
+                    <!-- Products will be dynamically loaded here by script -->
+                </div>
+            </main>
+        </section>
+
+        <!-- Cart Page Section -->
+        <section id="cart-page" class="page-content">
+            <main class="cart-page">
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items-container">
+                    <!-- Cart items will be dynamically loaded here by script -->
+                </div>
+
+                <div id="cart-summary" class="cart-summary">
+                    <h3>Cart Total: $<span id="cart-total">0.00</span></h3>
+                    <button id="checkout-button" class="button primary-button">Proceed to Checkout</button>
+                </div>
+            </main>
+        </section>
+    </main>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close">&times;</span>
+            <div id="modal-product-details">
+                <!-- Product details will be dynamically loaded here -->
+            </div>
+            <div class="quantity-selector">
+                <label for="quantity-input">Quantity:</label>
+                <input type="number" id="quantity-input" value="1" min="1">
+            </div>
+            <button id="modal-add-to-cart" class="button">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 PureJS Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Product data for the Shop Page
+        const shopProducts = [
+            { id: 1, name: "Luxury Leather Wallet", price: 45.00, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrpEI59ucvX4dhbm3Z4Otlo0IEWyp3OwrmDQ&s", rating: 4.9, description: "A high-quality leather wallet with multiple card slots and a slim design." },
+            { id: 2, name: "Sport Mesh Sneakers", price: 75.50, image: "https://assets.ajio.com/medias/sys_master/root/20231213/UkX5/6578b453ddf7791519c8bc22/-473Wx593H-466875081-white-MODEL.jpg", rating: 4.1, description: "Lightweight and breathable sneakers perfect for running or everyday wear." },
+            { id: 3, name: "Minimalist Watch", price: 120.00, image: "https://m.media-amazon.com/images/I/61lP5yY8nLL._UY1000_.jpg", rating: 5.0, description: "Elegant and simple, this watch features a stainless steel case and a genuine leather strap." },
+            { id: 4, name: "Travel Backpack", price: 60.99, image: "https://m.media-amazon.com/images/I/91qVLIj62WL._UY1100_.jpg", rating: 4.4, description: "A spacious backpack with a dedicated laptop sleeve and multiple compartments for organization." },
+            { id: 5, name: "Wireless Headphones", price: 99.99, image: "https://www.leafstudios.in/cdn/shop/files/1_a43c5e0b-3a47-497d-acec-b4764259b10e_800x.png?v=1750486829", rating: 4.6, description: "Enjoy crystal-clear audio with these comfortable, noise-cancelling wireless headphones." },
+            { id: 6, name: "Bamboo Sunglasses", price: 35.00, image: "https://bambuddha.earth/cdn/shop/files/Reverse_Ra._Bamboo_Wood_Sunglasses_by_Bambuddha._Apoyo_Nicaragua_2048x2560_644b1717-c970-4d77-9c1d-8fb88463fcb4_900x.jpg?v=1748119234", rating: 4.0, description: "Eco-friendly sunglasses with stylish bamboo frames and UV protection." }
+        ];
+
+        // --- Cart Management Functions ---
+
+        /**
+         * Gets the cart from localStorage, or initializes an empty one.
+         * @returns {Array} The cart array.
+         */
+        function getCart() {
+            const cart = localStorage.getItem('shoppingCart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        /**
+         * Saves the cart state to localStorage.
+         * @param {Array} cart - The cart array to save.
+         */
+        function saveCart(cart) {
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        /**
+         * Adds a product to the cart with a specified quantity.
+         * @param {Object} product - The product object to add.
+         * @param {number} quantity - The number of items to add.
+         */
+        function addToCart(product, quantity = 1) {
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === product.id);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity: quantity });
+            }
+
+            saveCart(cart);
+            alert(`${quantity} of ${product.name} added to cart!`);
+        }
+        
+        /**
+         * Removes an item completely from the cart.
+         * @param {number} productId - The ID of the product to remove.
+         */
+        function removeItem(productId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== productId);
+            saveCart(cart);
+            renderCart();
+        }
+
+        /**
+         * Updates the item count displayed in the header.
+         */
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            const countElement = document.getElementById('cart-count');
+            if (countElement) {
+                countElement.textContent = totalItems;
+            }
+        }
+
+        // --- Rendering Functions ---
+
+        /**
+         * Displays the products on the shop page.
+         */
+        function displayShopProducts() {
+            const container = document.getElementById('shop-products-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            shopProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+                productCard.onclick = () => openModal(product);
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p class="rating">${generateStars(product.rating)}</p>
+                    <p class="price">$${product.price.toFixed(2)}</p>
+                `;
+                container.appendChild(productCard);
+            });
+        }
+        
+        /**
+         * Generates a star rating string.
+         * @param {number} rating - The numerical rating.
+         * @returns {string} The star rating string.
+         */
+        function generateStars(rating) {
+            const fullStar = '★';
+            const emptyStar = '☆';
+            const maxStars = 5;
+            const fullStarsCount = Math.floor(rating);
+            const halfStar = rating - fullStarsCount >= 0.5 ? '½' : '';
+            const emptyStarsCount = maxStars - fullStarsCount - (halfStar ? 1 : 0);
+            return fullStar.repeat(fullStarsCount) + halfStar + emptyStar.repeat(emptyStarsCount);
+        }
+
+        /**
+         * Renders the contents of the cart on the cart page.
+         */
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalElement = document.getElementById('cart-total');
+            if (!container || !totalElement) return;
+
+            const cart = getCart();
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; margin-top: 2rem;">Your cart is empty. <a href="#" class="nav-link" data-page="shop">Start shopping!</a></p>';
+                totalElement.textContent = '0.00';
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <div class="cart-item-details">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Price: $${item.price.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <span>Qty: ${item.quantity}</span>
+                        <span>Total: $${itemTotal.toFixed(2)}</span>
+                        <button class="button remove-button" onclick="removeItem(${item.id})">Remove</button>
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+
+            totalElement.textContent = total.toFixed(2);
+        }
+
+        /**
+         * Handles the checkout process.
+         */
+        function checkout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items before checking out.');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Thank you for your purchase!
+    Total amount: $${total.toFixed(2)}
+    Your order is being processed.`);
+
+            // Clear the cart after successful checkout
+            localStorage.removeItem('shoppingCart');
+            
+            // Navigate back to the shop page and update content
+            displayPage('shop');
+            renderCart();
+        }
+        
+        // --- Modal Functions ---
+        
+        function openModal(product) {
+            const modal = document.getElementById('product-modal');
+            const details = document.getElementById('modal-product-details');
+            const quantityInput = document.getElementById('quantity-input');
+            const addButton = document.getElementById('modal-add-to-cart');
+
+            details.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" class="modal-product-image">
+                <h3>${product.name}</h3>
+                <p class="price">$${product.price.toFixed(2)}</p>
+                <p class="rating">${generateStars(product.rating)}</p>
+                <p>${product.description}</p>
+            `;
+
+            quantityInput.value = 1;
+
+            addButton.onclick = () => {
+                const quantity = parseInt(quantityInput.value, 10);
+                if (quantity > 0) {
+                    addToCart(product, quantity);
+                    closeModal();
+                } else {
+                    alert('Please enter a valid quantity.');
+                }
+            };
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal(event) {
+            const modal = document.getElementById('product-modal');
+            if (event) {
+                // If a click event is provided, only close if the click was on the close button or overlay
+                if (event.target.classList.contains('modal-overlay') || event.target.classList.contains('modal-close')) {
+                    modal.style.display = 'none';
+                }
+            } else {
+                // If no event, close directly (e.g., from a successful add to cart)
+                modal.style.display = 'none';
+            }
+        }
+
+        //smoth scroll
+        function shopping() {
+            document.getElementById('shop-page').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /**
+         * Manages page display and navigation.
+         * @param {string} pageId - The ID of the page to display (e.g., 'home', 'shop', 'cart').
+         */
+        function displayPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show the requested page
+            const pageToShow = document.getElementById(`${pageId}-page`);
+            if (pageToShow) {
+                pageToShow.classList.add('active');
+                if (pageId === 'shop') {
+                    displayShopProducts();
+                } else if (pageId === 'cart') {
+                    renderCart();
+                }
+            }
+
+            // Update active navigation link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add event listeners for navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    displayPage(pageId);
+                });
+            });
+
+            // Set up the checkout button
+            const checkoutButton = document.getElementById('checkout-button');
+            if (checkoutButton) {
+                checkoutButton.addEventListener('click', checkout);
+            }
+
+            // Update cart count on initial load
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
+<!-- Make front page more interactive: add hover effects, animated hero text, and scroll-to-featured button -->
+<style>
+  /* Make all product images the same size */
+  .product-card img,
+  .modal-product-image {
+    width: 260px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* Style for product card buttons */
+  .product-card .product-actions {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+</style>
+<script>
+  // Add more featured products and Buy/Cart buttons to each product
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Add more featured products ---
+    const featuredSection = document.querySelector('.featured-products .product-grid');
+    if (featuredSection) {
+      const moreFeatured = [
+        {
+          id: 104,
+          name: 'Eco Canvas Tote',
+          price: 19.99,
+          image: 'https://nestasia.in/cdn/shop/products/DSCF5779_57d8db53-bd8e-43e8-96fb-67b494266156.jpg?v=1677496063&width=600',
+          rating: 4.7,
+          description: 'Reusable, stylish tote bag made from recycled canvas.'
+        },
+        {
+          id: 105,
+          name: 'Performance Hoodie',
+          price: 49.99,
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe_0ztHOsygTnNwVMf5fTraeCEXboOrztbVA&s',
+          rating: 4.3,
+          description: 'Soft, warm hoodie perfect for workouts or lounging.'
+        },
+        {
+          id: 106,
+          name: 'Urban Sling Bag',
+          price: 34.99,
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI43HudTylhclm0dPPjH-dADoO9c3Spt0FZ3TCj_TgtpxJTTHJ59RfGI3MXGKUXvNwYco&usqp=CAU',
+          rating: 4.5,
+          description: 'Compact and stylish sling bag for daily essentials.'
+        },
+        {
+          id: 107,
+          name: 'Thermal Water Bottle',
+          price: 24.99,
+          image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2erp4j0lzaMtGHYpW2LVC3cpjn7NoZ47mIA&s',
+          rating: 4.8,
+          description: 'Keeps drinks hot or cold for hours, leak-proof design.'
+        },
+        {
+          id: 108,
+          name: 'Classic Baseball Cap',
+          price: 15.99,
+          image: 'https://m.media-amazon.com/images/I/71ACd1AdUAL._UY1100_.jpg',
+          rating: 4.2,
+          description: 'Adjustable fit, breathable fabric, timeless style.'
+        },
+        {
+          id: 109,
+          name: 'Premium Crew Socks (3-Pack)',
+          price: 12.99,
+          image: 'https://airgarb.com/wp-content/uploads/2024/06/comfort-socks-for-men-and-women-combo-3-01.webp',
+          rating: 4.6,
+          description: 'Soft, durable, and perfect for everyday wear.'
+        },
+        {
+          id: 110,
+          name: 'Travel Organizer Pouch',
+          price: 17.99,
+          image: 'https://nestasia.in/cdn/shop/files/Travel-Cosmetic-Organizer-Pouch-Set_6.jpg?v=1736253913&width=600',
+          rating: 4.4,
+          description: 'Keep your gadgets and cables organized on the go.'
+        },
+        {
+          id: 111,
+          name: 'Fleece Throw Blanket',
+          price: 29.99,
+          image: 'https://images-cdn.ubuy.co.in/6657b5f4c578e95b137ed4b7-fleece-throw-blanket-50-x60-green.jpg',
+          rating: 4.9,
+          description: 'Ultra-soft, cozy blanket for home or travel.'
+        }
+      ];
+      moreFeatured.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p class="rating">${generateStars(product.rating)}</p>
+          <p class="price">$${product.price.toFixed(2)}</p>
+          <div class="product-actions">
+            <button class="button" onclick="openModal(${JSON.stringify(product).replace(/"/g, '&quot;')}); event.stopPropagation();">Buy</button>
+            <button class="button" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, 1); event.stopPropagation();">Add to Cart</button>
+          </div>
+        `;
+        card.onclick = () => openModal(product);
+        featuredSection.appendChild(card);
+      });
+    }
+
+    // --- Add Buy and Cart buttons to the initial 3 featured products ---
+    const initialCards = document.querySelectorAll('.featured-products .product-card');
+    initialCards.forEach(card => {
+      if (!card.querySelector('button')) {
+        const name = card.querySelector('h3').textContent;
+        const price = parseFloat(card.querySelector('.price').textContent.replace('$', ''));
+        const image = card.querySelector('img').src;
+        const ratingStars = card.querySelector('.rating').textContent;
+        const rating = (ratingStars.match(/★/g) || []).length + (ratingStars.includes('½') ? 0.5 : 0);
+        let description = '';
+        if (name === 'Classic Cotton Tee') description = 'A timeless, comfortable t-shirt made from 100% organic cotton.';
+        else if (name === 'Slim Fit Denim') description = 'Durable and stylish slim-fit jeans that go with everything.';
+        else if (name === 'Canvas Field Jacket') description = 'A rugged and versatile jacket for all your outdoor adventures.';
+        const product = { id: name === 'Classic Cotton Tee' ? 101 : name === 'Slim Fit Denim' ? 102 : 103, name, price, image, rating, description };
+        const btns = document.createElement('div');
+        btns.className = 'product-actions';
+        btns.innerHTML = `
+          <button class="button" onclick="openModal(${JSON.stringify(product).replace(/"/g, '&quot;')}); event.stopPropagation();">Buy</button>
+          <button class="button" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, 1); event.stopPropagation();">Add to Cart</button>
+        `;
+        card.appendChild(btns);
+      }
+    });
+
+    // --- Animate hero text ---
+    const heroTitle = document.querySelector('.hero-content h1');
+    if (heroTitle) {
+      heroTitle.style.opacity = 0;
+      heroTitle.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        heroTitle.style.transition = 'all 0.8s cubic-bezier(.77,0,.18,1)';
+        heroTitle.style.opacity = 1;
+        heroTitle.style.transform = 'translateY(0)';
+      }, 300);
+    }
+    const heroDesc = document.querySelector('.hero-content p');
+    if (heroDesc) {
+      heroDesc.style.opacity = 0;
+      heroDesc.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        heroDesc.style.transition = 'all 0.8s cubic-bezier(.77,0,.18,1) 0.2s';
+        heroDesc.style.opacity = 1;
+        heroDesc.style.transform = 'translateY(0)';
+      }, 600);
+    }
+    const heroBtn = document.querySelector('.hero-content .button');
+    if (heroBtn) {
+      heroBtn.style.opacity = 0;
+      heroBtn.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        heroBtn.style.transition = 'all 0.6s cubic-bezier(.77,0,.18,1) 0.5s';
+        heroBtn.style.opacity = 1;
+        heroBtn.style.transform = 'scale(1)';
+      }, 900);
+    }
+
+    // --- Add scroll-to-featured button ---
+    if (!document.getElementById('scroll-to-featured')) {
+      const scrollBtn = document.createElement('button');
+      scrollBtn.id = 'scroll-to-featured';
+      scrollBtn.textContent = '↓ See Featured Products';
+      scrollBtn.className = 'button primary-button';
+      scrollBtn.style.position = 'absolute';
+      scrollBtn.style.left = '50%';
+      scrollBtn.style.transform = 'translateX(-50%)';
+      scrollBtn.style.bottom = '2rem';
+      scrollBtn.style.zIndex = 10;
+      scrollBtn.style.opacity = 0.85;
+      scrollBtn.style.fontSize = '1.1rem';
+      scrollBtn.style.boxShadow = '0 2px 8px rgba(44,62,80,0.12)';
+      const heroBanner = document.querySelector('.hero-banner');
+      if (heroBanner) {
+        heroBanner.style.position = 'relative';
+        heroBanner.appendChild(scrollBtn);
+        scrollBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const featured = document.querySelector('.featured-products');
+          if (featured) {
+            featured.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    }
+
+    // --- Add Buy and Cart buttons to "Our Latest Collection" (shop page) ---
+    const shopContainer = document.getElementById('shop-products-container');
+    if (shopContainer) {
+      // Wait for shop products to be rendered
+      const observer = new MutationObserver(() => {
+        const shopCards = shopContainer.querySelectorAll('.product-card');
+        shopCards.forEach(card => {
+          if (!card.querySelector('.product-actions')) {
+            const name = card.querySelector('h3').textContent;
+            const price = parseFloat(card.querySelector('.price').textContent.replace('$', ''));
+            const image = card.querySelector('img').src;
+            const ratingStars = card.querySelector('.rating').textContent;
+            const rating = (ratingStars.match(/★/g) || []).length + (ratingStars.includes('½') ? 0.5 : 0);
+            const description = card.querySelector('p:not(.price):not(.rating)') ? card.querySelector('p:not(.price):not(.rating)').textContent : '';
+            // Try to get product id from shopProducts array
+            let id = null;
+            if (window.shopProducts) {
+              const found = window.shopProducts.find(p => p.name === name);
+              if (found) id = found.id;
+            }
+            if (!id) id = Date.now() + Math.floor(Math.random() * 1000);
+            const product = { id, name, price, image, rating, description };
+            const btns = document.createElement('div');
+            btns.className = 'product-actions';
+            btns.innerHTML = `
+              <button class="button" onclick="openModal(${JSON.stringify(product).replace(/"/g, '&quot;')}); event.stopPropagation();">Buy</button>
+              <button class="button" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, 1); event.stopPropagation();">Add to Cart</button>
+            `;
+            card.appendChild(btns);
+          }
+        });
+      });
+      observer.observe(shopContainer, { childList: true, subtree: true });
+    }
+  });
+
+  // --- Add interactive hover effect to hero banner ---
+  document.addEventListener('DOMContentLoaded', () => {
+    const hero = document.querySelector('.hero-banner');
+    if (hero) {
+      hero.addEventListener('mousemove', function(e) {
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        hero.style.backgroundPosition = `${50 + x / 40}% ${50 + y / 40}%`;
+      });
+      hero.addEventListener('mouseleave', function() {
+        hero.style.backgroundPosition = 'center';
+      });
+    }
+  });
+
+
+  function shop1() {
+    window.location.href = "/shop1";
+  }
+
+
+
+</script>
+</body>
+</html
